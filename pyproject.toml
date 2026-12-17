@@ -1,0 +1,45 @@
+[project]
+name = "dfs"
+version = "0.1.0"
+description = "Personal NFL DFS research lab (DraftKings Classic main-slate GPPs)"
+authors = [
+    { name = "Tom Mallinson", email = "43185210+TMallinson@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "nflreadpy>=0.1.5",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "rapidfuzz>=3.14.7",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+dfs = "dfs.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.12.12,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# E501: the formatter owns line length (long strings are fine). B008: Typer's documented Option() default style.
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
