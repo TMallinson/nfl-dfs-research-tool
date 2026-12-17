@@ -8,3 +8,8 @@ data/raw/
 data/warehouse.duckdb
 data/warehouse.duckdb.wal
 data/sims/
+# user-exported DK files (other entrants' usernames, large); kept local
+data/user/
+# third-party reference-site screenshots and their transcription; kept local, not published
+data/reference/reference_screenshots/
+data/reference/week14_2026_reference.csv
